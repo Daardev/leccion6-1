@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BancoEstado - Clientes y Cuentas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Leccion 6 / Actividad 11</p>
+      <h1>Gestion de clientes, cuenta RUT y cuentas de ahorro</h1>
+      <p class="intro">
+        Panel interno para ejecutivos del banco. Administra clientes, crea cuentas y elimina registros
+        respetando la relacion 1:1 para cuenta RUT y 1:N para cuentas de ahorro.
+      </p>
+    </section>
+
+    <section class="panel controls">
+      <div class="actions">
+        <button id="btn-listar-todos" type="button">Listar todos los clientes</button>
+        <button id="btn-listar-rut" type="button" class="secondary">Listar clientes con cuenta RUT</button>
+      </div>
+      <div class="legend">
+        <span>Regla: un cliente puede tener una sola cuenta RUT y multiples cuentas de ahorro.</span>
+      </div>
+    </section>
+
+    <section class="forms-grid">
+      <article class="panel">
+        <h2>Nuevo cliente + cuenta inicial</h2>
+        <form id="form-cliente" class="stack-form">
+          <input id="cliente-nombre" type="text" placeholder="Nombre completo" required>
+          <input id="cliente-identificacion" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="RUT solo numeros" required>
+          <input id="cliente-email" type="email" placeholder="Correo del cliente" required>
+          <select id="cliente-tipo-cuenta" required>
+            <option value="rut">Crear con cuenta RUT</option>
+            <option value="ahorro">Crear con cuenta de ahorro</option>
+          </select>
+          <input id="cliente-numero-cuenta" type="text" placeholder="Numero de cuenta" required>
+          <input id="cliente-alias" type="text" placeholder="Alias cuenta ahorro">
+          <input id="cliente-saldo" type="number" min="0" step="0.01" placeholder="Saldo inicial" required>
+          <button type="submit">Crear cliente</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Agregar cuenta RUT a cliente existente</h2>
+        <form id="form-cuenta-rut" class="stack-form">
+          <input id="rut-cliente-id" type="number" min="1" placeholder="ID del cliente" required>
+          <input id="rut-numero-cuenta" type="text" placeholder="Numero de cuenta RUT" required>
+          <input id="rut-saldo" type="number" min="0" step="0.01" placeholder="Saldo inicial" required>
+          <button type="submit">Agregar cuenta RUT</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Agregar cuenta de ahorro a cliente existente</h2>
+        <form id="form-cuenta-ahorro" class="stack-form">
+          <input id="ahorro-cliente-id" type="number" min="1" placeholder="ID del cliente" required>
+          <input id="ahorro-numero-cuenta" type="text" placeholder="Numero de cuenta ahorro" required>
+          <input id="ahorro-alias" type="text" placeholder="Alias de la cuenta" required>
+          <input id="ahorro-saldo" type="number" min="0" step="0.01" placeholder="Saldo inicial" required>
+          <button type="submit">Agregar cuenta de ahorro</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Clientes y cuentas</h2>
+          <p id="subtitulo">Todavia no se han cargado datos.</p>
+        </div>
+        <div id="feedback" class="feedback">Carga un listado para comenzar.</div>
+      </div>
+      <div id="render" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
